@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازی دخترانه مهارت‌های هیجانی و اجتماعی</title>
+<style>
+:root{--ink:#463c61;--lav:#8b7bc5;--pink:#f5b9d1;--mint:#bfe8dc;--cream:#fff8ed;--blue:#dcecff;--soft:#f7f0ff}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 15% 15%,#fff 0 5%,transparent 25%),linear-gradient(135deg,#fce5f0,#e9e5ff 48%,#e0f6ee);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+main{width:min(900px,100%);background:#ffffffed;border:2px solid #fff;border-radius:30px;padding:clamp(18px,4vw,38px);box-shadow:0 18px 55px #7564a526;text-align:center;position:relative;overflow:hidden}
+main:before{content:"✿  ♡  ✧  ♡  ✿";position:absolute;top:8px;right:15px;left:15px;color:#d8b8df;font-size:20px;pointer-events:none}
+h1{font-size:clamp(26px,5vw,38px);color:#745d9f;margin:24px 0 12px}
+h2{font-size:clamp(23px,4vw,30px);color:#745d9f}
+p{font-size:21px;line-height:1.9;margin:12px 0}
+button,input{font-family:inherit}
+button{font-size:20px;font-weight:bold;min-height:56px;padding:13px 20px;border:0;border-radius:17px;cursor:pointer}
+button:focus,input:focus{outline:4px solid #b6d7ff;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:#8373bd;color:white;box-shadow:0 5px 0 #6c5a9e}
+.secondary{background:#e9e3fb;color:#594b81}
+.read{background:#fff0d6;color:#745b2d}
+.screen{display:none}.screen.active{display:block}
+.decor{font-size:clamp(55px,10vw,90px);margin:18px 0}
+.greeting{font-size:23px;background:linear-gradient(90deg,#fff1f7,#f3efff,#effbf5);border-radius:20px;padding:16px;color:#765c94}
+.namebox{background:#fff8fc;border:2px dashed #dfb9d2;padding:20px;border-radius:22px;margin:20px auto;max-width:520px}
+label{display:block;font-size:21px;margin-bottom:12px}
+input{width:100%;font-size:22px;padding:16px;border:2px solid #dfd4ef;border-radius:15px;text-align:center;background:white}
+.notice{font-size:17px;color:#776d8e}
+.teacher{background:#f8f4ff;border-radius:20px;padding:18px;text-align:right;margin-top:24px}
+.teacher summary{font-size:20px;font-weight:bold;cursor:pointer;color:#735d9b}
+.teacher p{font-size:18px}
+.progress{display:flex;justify-content:center;gap:8px;margin:16px}
+.dot{width:15px;height:15px;border-radius:50%;background:#e7e2ef}.dot.done{background:#9bd8c4}
+.story{background:#f5f2ff;border-radius:23px;padding:20px;margin:16px 0}
+.sara{font-size:75px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.choice{min-height:105px;background:#fff2f8;border:3px solid #f4d6e5;color:#514464;display:flex;gap:12px;align-items:center;justify-content:center}
+.choice:nth-child(2){background:#eff8ff;border-color:#d6e8f7}
+.choice .ico{font-size:38px}
+.feedback{background:#eaf8f1;border-radius:22px;padding:18px;margin:18px 0;font-size:21px;line-height:1.9}
+.feedback p{font-size:20px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.skills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.skill{background:#f0eaff;border-radius:15px;padding:12px 16px;font-size:19px}
+.stars{font-size:45px;color:#e9b64e;letter-spacing:7px}
+footer{border-top:1px solid #eee5f5;margin-top:25px;padding-top:14px;font-weight:bold;font-size:18px;color:#79669c}
+@media(max-width:600px){.choices{grid-template-columns:1fr}button{width:100%}.actions{flex-direction:column}p{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="screen active">
+<div class="decor">🌸🦋🌷</div>
+<p class="greeting">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<h1>دختر قوی، انتخاب‌های قشنگ</h1>
+<p>بازی مهارت‌های هیجانی و اجتماعی</p>
+<p>با سارا احساس‌ها را می‌شناسیم و راه‌حل پیدا می‌کنیم.</p>
+<div class="namebox">
+<label for="studentName">🌷 نام دانش‌آموز را بنویس</label>
+<input id="studentName" type="text" maxlength="35" placeholder="نام من..." autocomplete="off" required>
+<p class="notice">نوشتن نام برای ورود به بازی ضروری است.</p>
+<button class="primary" onclick="enterGame()">ورود به بازی ✨</button>
+<p id="nameError" class="notice" role="alert"></p>
+</div>
+<details class="teacher">
+<summary>راهنمای کوتاه آموزگار 👩🏻‍🏫</summary>
+<p>نام دانش‌آموز را وارد کنید و بازی را آغاز کنید.</p>
+<p>هر موقعیت را با صدای آرام بخوانید.</p>
+<p>برای انتخاب، زمان کافی در اختیار دانش‌آموز بگذارید.</p>
+<p>در صورت نیاز، انتخاب‌ها را توضیح دهید.</p>
+<p>بازی بدون رقابت و امتیاز منفی است.</p>
+<p>تلفیق درس‌ها: فارسی (بیان احساس)، مطالعات اجتماعی (همکاری)، هنر (رنگ و احساس)، مهارت زندگی (تصمیم‌گیری).</p>
+</details>
+</section>
+
+<section id="hello" class="screen">
+<div class="decor">👧🏻💗</div>
+<h2 id="helloTitle">سلام دوست مهربان!</h2>
+<p>من سارا هستم؛ بیا با هم یاد بگیریم.</p>
+<p>هر احساسی مهم است. می‌توانیم انتخاب کنیم.</p>
+<button class="primary" onclick="begin()">آماده‌ام، شروع کنیم 🌈</button>
+</section>
+
+<section id="game" class="screen">
+<div class="progress" id="progress"></div>
+<div class="sara" id="sceneEmoji">👧🏻</div>
+<h2 id="scenarioTitle"></h2>
+<div class="story"><p id="situation"></p><p id="question"><b>سارا چه کار کند؟</b></p></div>
+
+<div class="choices" id="choices"></div>
+<div id="feedback" class="feedback" style="display:none" aria-live="polite"></div>
+<div class="actions">
+<button class="primary" id="next" style="display:none" onclick="next()">بعدی ➜</button>
+<button class="secondary" onclick="replay()">تکرار این موقعیت ↻</button>
+<button class="secondary" onclick="show('start')">بازگشت به شروع</button>
+</div>
+</section>
+
+<section id="finish" class="screen">
+<div class="decor">🌟🌷🌟</div>
+<h2 id="finishTitle">آفرین!</h2>
+<div class="stars">★ ★ ★</div>
+<p>تو تمرین کردی احساس‌ها را بشناسی.</p>
+<p>تو راه‌های مهربانانه برای انتخاب یاد گرفتی.</p>
+<div class="story"><h3>مهارت‌هایی که تمرین کردیم</h3>
+<div class="skills">
+<span class="skill">😊 شناخت احساس</span><span class="skill">🌬️ آرام‌سازی</span>
+<span class="skill">🙋 درخواست کمک</span><span class="skill">🗣️ نه گفتن محترمانه</span>
+<span class="skill">🤝 همکاری</span><span class="skill">💬 حل اختلاف</span>
+<span class="skill">📚 بیان و گفت‌وگو</span><span class="skill">🎨 توجه به احساس‌ها</span>
+</div></div>
+<p>هر روز یک فرصت تازه برای یادگیری است.</p>
+<p>به خودت افتخار کن! 💖</p>
+
+<div class="actions"><button class="primary" onclick="begin()">شروع دوباره 🔄</button><button class="secondary" onclick="show('start')">بازگشت به شروع</button></div>
+</section>
+
+<footer>آموزگار: خانم دلیری 🌷</footer>
+</main>
+<script>
+const data=[
+{title:"۱. شناخت احساس و آرام شدن",emoji:"😠➡️🌿",situation:"سارا از یک اتفاق ناراحت و عصبانی شده است.",question:"سارا چه کار کند؟",choices:[
+{icon:"🌬️",text:"نفس آرام بکشد",good:true,result:"سارا کمی آرام می‌شود و بهتر فکر می‌کند.",skill:"شناخت احساس و آرام‌سازی"},
+{icon:"📢",text:"داد بزند",good:false,result:"داد زدن ممکن است ناراحتی را بیشتر کند. بیا نفس آرام را امتحان کنیم.",skill:"آرام‌سازی"}]},
+{title:"۲. انتخاب و نه گفتن محترمانه",emoji:"🧸👭",situation:"دوست سارا اسباب‌بازی او را می‌خواهد.",question:"سارا چه کار کند؟",choices:[
+{icon:"🎁",text:"اگر مایل است، اسباب‌بازی را شریک شود",good:true,result:"آن‌ها می‌توانند با هم بازی کنند و نوبت بگیرند.",skill:"همکاری و بخشندگی"},
+{icon:"🙅🏻‍♀️",text:"با احترام بگوید: الان نمی‌خواهم",good:true,result:"سارا می‌تواند مؤدبانه نه بگوید. خواسته او هم مهم است.",skill:"نه گفتن محترمانه"}]},
+{title:"۳. فارسی و درخواست کمک",emoji:"📚🙋🏻‍♀️",situation:"سارا یک واژه در تکلیف فارسی را نمی‌خواند.",question:"سارا چه کار کند؟",choices:[
+{icon:"🙋",text:"از معلم کمک بخواهد",good:true,result:"معلم راهنمایی می‌کند و سارا واژه را تمرین می‌کند.",skill:"درخواست کمک و بیان کلامی"},
+{icon:"🤫",text:"مشکل را پنهان کند",good:false,result:"با کمک گرفتن می‌توانیم یاد بگیریم. بیا درخواست کمک را تمرین کنیم.",skill:"درخواست کمک"}]},
+{title:"۴. بیان احساس",emoji:"🌧️💗",situation:"سارا امروز غمگین است و دلش گرفته.",question:"سارا چه کار کند؟",choices:[
+{icon:"🗣️",text:"با معلم یا فرد مطمئن حرف بزند",good:true,result:"او احساسش را می‌گوید و یک همراه پیدا می‌کند.",skill:"شناخت و بیان احساس"},
+{icon:"🙁",text:"احساسش را همیشه پنهان کند",good:false,result:"گفتن احساس به فرد امن می‌تواند کمک‌کننده باشد.",skill:"بیان احساس و ارتباط"}]},
+{title:"۵. مطالعات اجتماعی و حل اختلاف",emoji:"👧🏻👧🏻💬",situation:"دو دوست درباره انتخاب بازی اختلاف دارند.",question:"سارا چه کار کند؟",choices:[
+{icon:"👂💬",text:"به حرف هر دو گوش کند و گفت‌وگو کند",good:true,result:"دوست‌ها نظر هم را می‌شنوند و راهی پیدا می‌کنند.",skill:"همکاری و حل اختلاف"},
+{icon:"😤",text:"دعوا کند و حرف نزند",good:false,result:"گفت‌وگو کمک می‌کند راه بهتری پیدا کنیم. بیا گوش دادن را تمرین کنیم.",skill:"گفت‌وگو و حل اختلاف"}]}
+];
+let idx=0,locked=false,pick=0;
+function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function enterGame(){let n=document.getElementById("studentName").value.trim();if(!n){document.getElementById("nameError").textContent="لطفاً نامت را بنویس.";document.getElementById("studentName").focus();return;}document.getElementById("nameError").textContent="";document.getElementById("helloTitle").textContent="سلام "+n+" جان!";show("hello");}
+function begin(){idx=0;show("game");render();}
+function render(){locked=false;pick=0;let s=data[idx];document.getElementById("scenarioTitle").textContent=s.title;document.getElementById("sceneEmoji").textContent=s.emoji;document.getElementById("situation").textContent=s.situation;document.getElementById("question").textContent=s.question;document.getElementById("feedback").style.display="none";document.getElementById("next").style.display="none";
+let p=document.getElementById("progress");p.innerHTML="";for(let i=0;i<5;i++){let d=document.createElement("span");d.className="dot"+(i<=idx?" done":"");p.appendChild(d);}
+let c=document.getElementById("choices");c.innerHTML="";s.choices.forEach((o,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML='<span class="ico">'+o.icon+'</span><span>'+o.text+'</span>';b.onclick=()=>choose(i);c.appendChild(b);});}
+function choose(i){if(locked)return;locked=true;pick=i;let o=data[idx].choices[i],f=document.getElementById("feedback");f.style.display="block";f.innerHTML='<div style="font-size:40px">'+(o.good?"🌟💗":"🌷")+'</div><strong>'+(o.good?"آفرین! خوب فکر کردی.":"بیا با هم فکر کنیم.")+'</strong><p>'+o.result+'</p><p><b>مهارت:</b> '+o.skill+'</p>';document.querySelectorAll(".choice").forEach(b=>b.disabled=true);let n=document.getElementById("next");n.style.display="inline-block";n.textContent=idx===4?"پایان بازی 🌸":"بعدی ➜";}
+function next(){if(!locked)return;if(idx<4){idx++;render();}else{let n=document.getElementById("studentName").value.trim();document.getElementById("finishTitle").textContent="آفرین "+n+" جان!";show("finish");}}
+function replay(){render();}
+</script>
+</body>
+</html>
